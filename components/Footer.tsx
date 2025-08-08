@@ -1,3 +1,4 @@
+// components/Footer.tsx
 export default function Footer({ darkMode = false }: { darkMode?: boolean }) {
   return (
     <footer
