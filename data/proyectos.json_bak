@@ -1,0 +1,38 @@
+[
+  {
+    "archivo": "NOTA-2025-00001519-APPSF-CRSF-P.pdf",
+    "titulo": "Proyecto de Reforma Constitucional - Autonomía Municipal",
+    "autor": "Adalberto Di Santo",
+    "proposito": "Otorgar autonomía institucional, política, administrativa, económica y financiera a los municipios.",
+    "beneficiarios": "Municipios y ciudadanos de la provincia de Santa Fe.",
+    "financiamiento": "",
+    "anomalías_detectadas": ["no agregar", "no mencionar"]
+  },
+  {
+    "archivo": "NOTA-2025-00001823-APPSF-CRSF-P.pdf",
+    "titulo": "Reforma Constitucional: Protección del Derecho a la Propiedad",
+    "autor": "Institución no especificada",
+    "proposito": "Incorporar un modelo legal que fortalezca el desalojo legal rápido y proteja la propiedad privada.",
+    "beneficiarios": "Propietarios de inmuebles, fuerzas de seguridad, sistema judicial.",
+    "financiamiento": "",
+    "anomalías_detectadas": ["excluir", "no mencionar (ocupaciones ilegales)"]
+  },
+  {
+    "archivo": "NOTA-2025-00001519-APPSF-CRSF-P.pdf",
+    "titulo": "Proyecto de Reforma Constitucional - Autonomía Municipal",
+    "autor": "Adalberto Di Santo",
+    "proposito": "Otorgar autonomía institucional, política, administrativa, económica y financiera a los municipios.",
+    "beneficiarios": "Municipios y ciudadanos de la provincia de Santa Fe.",
+    "financiamiento": "",
+    "anomalías_detectadas": ["no agregar", "no mencionar"]
+  },
+  {
+    "archivo": "NOTA-2025-00001823-APPSF-CRSF-P.pdf",
+    "titulo": "Reforma Constitucional: Protección del Derecho a la Propiedad",
+    "autor": "Institución no especificada",
+    "proposito": "Incorporar un modelo legal que fortalezca el desalojo legal rápido y proteja la propiedad privada.",
+    "beneficiarios": "Propietarios de inmuebles, fuerzas de seguridad, sistema judicial.",
+    "financiamiento": "",
+    "anomalías_detectadas": ["excluir", "no mencionar (ocupaciones ilegales)"]
+  }
+]
