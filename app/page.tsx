@@ -1,55 +1,54 @@
 //app/page.tsx
 "use client";
 
+import { useState, useMemo } from "react";
 import proyectos from "@/data/proyectos.json";
 import Buscador from "@/components/Buscador";
-import { useState } from "react";
 import TarjetaProyecto from "@/components/TarjetaProyecto";
 import Footer from "@/components/Footer";
+import { formatData } from "@/lib/utils";
 
 export default function Page() {
   const [filtro, setFiltro] = useState("");
 
-  const filtrados = proyectos.filter((p) => {
-    const autorStr =
-      typeof p.autor === "string"
-        ? p.autor
-        : Array.isArray(p.autor)
-        ? p.autor.join(" ")
-        : typeof p.autor === "object" && p.autor !== null
-        ? Object.values(p.autor).join(" ")
-        : "";
-
-    const beneficiariosStr = Array.isArray(p.beneficiarios)
-      ? p.beneficiarios.join(" ")
-      : p.beneficiarios || "";
-
-    return (p.titulo + autorStr + p.proposito + beneficiariosStr)
-      .toLowerCase()
-      .includes(filtro.toLowerCase());
-  });
+  const filtrados = useMemo(() => {
+    return proyectos.filter((p) => {
+      const contenido = `${p.titulo} ${formatData(p.autor)} ${
+        p.proposito
+      }`.toLowerCase();
+      return contenido.includes(filtro.toLowerCase());
+    });
+  }, [filtro]);
 
   return (
-    <main className="p-4 flex flex-col min-h-screen bg-gray-100">
-      {/* Buscador fijo arriba con fondo oscuro */}
-      <div className="sticky top-0 z-50 shadow-md pb-2 bg-gray-800 text-white">
-        <h1 className="text-2xl font-bold mb-2">
-          Proyectos de Reforma Constitucional
-        </h1>
-        <Buscador onBuscar={setFiltro} darkMode />
-      </div>
+    <main className="flex flex-col min-h-screen bg-slate-50">
+      {/* Header institucional */}
+      <header className="sticky top-0 z-50 bg-slate-900 text-white shadow-xl">
+        <div className="max-w-7xl mx-auto px-4 py-8">
+          <h1 className="text-3xl font-extrabold tracking-tight text-blue-400 mb-4">
+            Reforma Constitucional{" "}
+            <span className="text-white font-light">Santa Fe</span>
+          </h1>
+          <Buscador onBuscar={setFiltro} darkMode />
+        </div>
+      </header>
 
-      {/* Lista scrollable */}
-      <div className="grid gap-4 flex-grow mt-4">
-        {filtrados.map((proyecto, i) => (
-          <TarjetaProyecto key={i} proyecto={proyecto} index={i} />
-        ))}
-      </div>
+      <section className="flex-grow max-w-7xl mx-auto px-4 py-10 w-full">
+        <div className="mb-6 flex items-center justify-between text-slate-500 text-sm">
+          <p>
+            Mostrando <strong>{filtrados.length}</strong> proyectos analizados
+          </p>
+        </div>
 
-      {/* Footer fijo abajo */}
-      <div className="sticky bottom-0 z-50">
-        <Footer darkMode />
-      </div>
+        {/* Grilla: 1 columna en móvil, 2 en tablet, 3 en desktop */}
+        <div className="grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+          {filtrados.map((proyecto, i) => (
+            <TarjetaProyecto key={i} proyecto={proyecto} index={i} />
+          ))}
+        </div>
+      </section>
+
+      <Footer darkMode />
     </main>
   );
 }

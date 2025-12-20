@@ -1,79 +1,111 @@
 // app/proyecto/[id]/page.tsx
 import proyectos from "@/data/proyectos.json";
+import { formatData } from "@/lib/utils";
+import BotonVolver from "@/components/BotonVolver";
+import Footer from "@/components/Footer";
 import Link from "next/link";
 
-export default async function ProyectoPage({
-  params,
-}: {
+interface Props {
   params: Promise<{ id: string }>;
-}) {
-  const { id } = await params; // 👈 ahora esperamos la promesa
+}
+
+export default async function ProyectoPage({ params }: Props) {
+  const { id } = await params;
   const index = parseInt(id, 10);
   const proyecto = proyectos[index];
 
-  if (!proyecto) {
-    return <div className="p-6">Proyecto no encontrado.</div>;
-  }
+  if (!proyecto)
+    return <div className="p-20 text-center">Proyecto no encontrado.</div>;
 
   const anterior = index > 0 ? index - 1 : null;
   const siguiente = index < proyectos.length - 1 ? index + 1 : null;
 
   return (
-    <div className="p-6 max-w-3xl mx-auto">
-      <h1 className="text-2xl font-bold mb-2">{proyecto.titulo}</h1>
-      <p className="text-gray-600 mb-4">
-        Autor:{" "}
-        {typeof proyecto.autor === "string"
-          ? proyecto.autor
-          : Array.isArray(proyecto.autor)
-          ? proyecto.autor.join(", ")
-          : proyecto.autor?.nombre || proyecto.autor?.name || "No especificado"}
-      </p>
-      <p>
-        <strong>Propósito:</strong>{" "}
-        {Array.isArray(proyecto.proposito)
-          ? proyecto.proposito.join(", ")
-          : proyecto.proposito}
-      </p>
-      <p>
-        <strong>Beneficiarios:</strong>{" "}
-        {Array.isArray(proyecto.beneficiarios)
-          ? proyecto.beneficiarios.join(", ")
-          : proyecto.beneficiarios}
-      </p>
-      <p>
-        <strong>Financiamiento:</strong>{" "}
-        {Array.isArray(proyecto.financiamiento)
-          ? proyecto.financiamiento.join(", ")
-          : proyecto.financiamiento || "No especificado"}
-      </p>
-      <p>
-        <strong>Archivo:</strong> {proyecto.archivo}
-      </p>
+    <main className="min-h-screen bg-slate-50 flex flex-col">
+      <div className="max-w-4xl mx-auto w-full p-6 pt-12 flex-grow">
+        <BotonVolver />
 
-      <div className="flex justify-between mt-8">
-        {anterior !== null ? (
-          <Link
-            href={`/proyecto/${anterior}`}
-            className="text-blue-600 hover:underline"
-          >
-            ← Proyecto anterior
-          </Link>
-        ) : (
-          <span />
-        )}
+        <article className="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          {/* Header del documento */}
+          <div className="bg-slate-800 p-8 text-white">
+            <span className="text-blue-400 text-xs font-bold uppercase tracking-widest">
+              Expediente: {proyecto.archivo}
+            </span>
+            <h1 className="text-3xl font-bold mt-2 leading-tight">
+              {proyecto.titulo}
+            </h1>
+          </div>
 
-        {siguiente !== null ? (
-          <Link
-            href={`/proyecto/${siguiente}`}
-            className="text-blue-600 hover:underline"
-          >
-            Proyecto siguiente →
-          </Link>
-        ) : (
-          <span />
-        )}
+          <div className="p-8 space-y-10">
+            <section>
+              <h3 className="text-xs font-black text-slate-400 uppercase tracking-widest mb-3">
+                Autoría
+              </h3>
+              <p className="text-xl text-slate-800 font-medium">
+                {formatData(proyecto.autor)}
+              </p>
+            </section>
+
+            <section>
+              <h3 className="text-xs font-black text-slate-400 uppercase tracking-widest mb-3">
+                Propósito de la Reforma
+              </h3>
+              <p className="text-lg text-slate-700 leading-relaxed italic border-l-4 border-blue-500 pl-4 bg-slate-50 py-4 rounded-r-lg">
+                &quot;{formatData(proyecto.proposito)}&quot;
+              </p>
+            </section>
+
+            <div className="grid md:grid-cols-2 gap-8 pt-6 border-t border-slate-100">
+              <div>
+                <h3 className="text-xs font-black text-slate-400 uppercase tracking-widest mb-2">
+                  Beneficiarios
+                </h3>
+                <p className="text-slate-700">
+                  {formatData(proyecto.beneficiarios)}
+                </p>
+              </div>
+              <div>
+                <h3 className="text-xs font-black text-slate-400 uppercase tracking-widest mb-2">
+                  Financiamiento
+                </h3>
+                <p className="text-slate-700">
+                  {formatData(proyecto.financiamiento)}
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Navegación inferior */}
+          <nav className="bg-slate-50 border-t p-6 flex justify-between items-center">
+            {anterior !== null ? (
+              <Link
+                href={`/proyecto/${anterior}`}
+                className="text-blue-600 font-semibold hover:text-blue-800 transition-colors"
+              >
+                ← Anterior
+              </Link>
+            ) : (
+              <span />
+            )}
+
+            <span className="text-slate-400 text-xs font-mono">
+              Proyecto {index + 1} de {proyectos.length}
+            </span>
+
+            {siguiente !== null ? (
+              <Link
+                href={`/proyecto/${siguiente}`}
+                className="text-blue-600 font-semibold hover:text-blue-800 transition-colors"
+              >
+                Siguiente →
+              </Link>
+            ) : (
+              <span />
+            )}
+          </nav>
+        </article>
       </div>
-    </div>
+      <Footer />
+    </main>
   );
 }
